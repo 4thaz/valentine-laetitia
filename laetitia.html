@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Pour Laetitia 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+}
+
+/* ===== ENVELOPPE ===== */
+#envelope {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.envelope-body {
+    width: 320px;
+    height: 220px;
+    background: linear-gradient(145deg, #f7e6cf, #ecd1b0);
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    box-shadow:
+        0 25px 45px rgba(0,0,0,0.35),
+        inset 0 2px 2px rgba(255,255,255,0.6);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #e8caa6, #dfb98f);
+    clip-path: polygon(0 0, 100% 0, 50% 52%);
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+/* ===== LETTRE ===== */
+.letter {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(110%);
+    width: 92%;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0,0,0,0.015),
+            rgba(0,0,0,0.015) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        #fffdf7;
+    border-radius: 12px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+    transition: transform 1s ease;
+}
+
+.envelope.open .letter {
+    transform: translateX(-50%) translateY(-35%);
+}
+
+/* ===== CONTENU ===== */
+#content {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 95%;
+    max-width: 420px;
+    background: #fffdf7;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+    animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+h1 { color: #ff4d6d; font-size: 24px; }
+p { font-size: 16px; line-height: 1.5; }
+
+button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 40px;
+    border: none;
+    margin-top: 10px;
+    font-size: 16px;
+    position: relative;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #ddd;
+}
+
+/* ===== SHAKE ===== */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+    100% { transform: translateX(0); }
+}
+.shake { animation: shake 0.4s; }
+
+/* ===== PULSE + AURA OUI ===== */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+}
+
+.aura {
+    animation: pulse 1.2s infinite;
+    box-shadow:
+        0 0 0 0 rgba(255,77,109,0.6),
+        0 0 25px 12px rgba(255,77,109,0.45);
+}
+
+/* ===== EFFETS ===== */
+.heart, .rose, .petal {
+    position: fixed;
+    pointer-events: none;
+}
+
+.heart {
+    font-size: 22px;
+    animation: floatUp 2s linear forwards;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-150px); opacity: 0; }
+}
+
+.rose, .petal {
+    font-size: 26px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to { transform: scale(25); opacity: 0; }
+}
+
+/* ===== FEUILLE FINALE ===== */
+@keyframes paperIn {
+    from { transform: translateY(40px) scale(0.95); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="musique.mp3" type="audio/mpeg">
+</audio>
+
+<div id="envelope">
+    <div class="envelope-body" onclick="openLetter()">
+        <div class="envelope-flap"></div>
+        <div class="letter">
+            <p style="font-size:18px;">
+                <strong>Pour Laetitia 💌</strong><br><br>
+                Touche pour l’ouvrir 💖
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="content">
+    <div class="card">
+        <img src="photo1.jpg">
+        <h1>Ma chère Laetitia 💖</h1>
+        <p>
+            Je t'ai fait cette lettre avec tout mon cœur.<br><br>
+            <strong>Veux-tu être ma Valentine ? 🌹</strong>
+        </p>
+        <button id="yes">Oui 💖</button>
+        <button id="no">Je réfléchis 🤔</button>
+    </div>
+</div>
+
+<script>
+const envelope = document.querySelector(".envelope-body");
+const content = document.getElementById("content");
+const music = document.getElementById("music");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+function openLetter() {
+    envelope.classList.add("open");
+    setTimeout(() => {
+        document.getElementById("envelope").style.display = "none";
+        content.style.display = "flex";
+    }, 1200);
+}
+
+let noCount = 0;
+let noTexts = [
+    "Tes sah ? 😳",
+    "Réfléchis encore 💭",
+    "Mon cœur espère 🥺",
+    "Je t’attends.. ❤️",
+    "C’est pas toi qui décide hihi 😌"
+];
+
+noBtn.onclick = () => {
+    noCount++;
+
+    if (navigator.vibrate) navigator.vibrate([300,150,300]);
+
+    noBtn.classList.add("shake");
+    setTimeout(() => noBtn.classList.remove("shake"), 400);
+
+    if (noCount <= noTexts.length) {
+        noBtn.textContent = noTexts[noCount - 1];
+    }
+
+    if (noCount === 5) {
+        yesBtn.classList.add("aura");
+
+        // laisse le temps de lire le texte puis fade-out
+        setTimeout(() => {
+            noBtn.style.transition = "opacity 1s ease";
+            noBtn.style.opacity = 0;
+            noBtn.style.pointerEvents = "none";
+        }, 600);
+    }
+};
+
+yesBtn.onclick = () => {
+    music.play();
+    finalScene();
+};
+
+function finalScene() {
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        ">
+            <div style="
+                background:#fffdf7;
+                border-radius:25px;
+                padding:25px;
+                max-width:380px;
+                width:100%;
+                box-shadow:0 25px 45px rgba(0,0,0,0.35);
+                text-align:center;
+                animation: paperIn 1s ease forwards;
+            ">
+                <img src="photo2.jpg" style="width:100%;border-radius:18px;margin-bottom:18px;">
+                <h1 style="font-size:36px;color:#ff4d6d;">💖 OUIIIII 💖</h1>
+                <p style="font-size:18px;color:#333;">
+                    Laetitia,<br><br>
+                    Merci d’avoir dit oui.<br>
+                    Je t’aime fort.<br><br>
+                    — Thomas ❤️
+                </p>
+            </div>
+        </div>
+    `;
+
+    setInterval(() => spawn("💖","heart"), 180);
+    setInterval(() => spawn("🌹","rose",true), 350);
+    setInterval(() => spawn("🌸","petal",true), 220);
+    setInterval(createFirework, 700);
+}
+
+function spawn(emoji, cls, top=false) {
+    const el = document.createElement("div");
+    el.className = cls;
+    el.textContent = emoji;
+    el.style.left = Math.random()*100 + "vw";
+    el.style.top = top ? "-30px" : Math.random()*100 + "vh";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+}
+
+function createFirework() {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = Math.random()*100 + "vw";
+    fw.style.top = Math.random()*60 + "vh";
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1000);
+}
+</script>
+
+</body>
+</html>
